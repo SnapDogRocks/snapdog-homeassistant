@@ -2548,14 +2548,14 @@ sdist = { url = "https://files.pythonhosted.org/packages/08/64/a99f27d3b4347486c
 
 [[package]]
 name = "pysnapdog"
-version = "0.5.0"
+version = "0.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/86/87/f89fa4137d23e1e27c328acbb8b499f322a10d1a44f6462631464ebf2293/pysnapdog-0.5.0.tar.gz", hash = "sha256:81937c0229f267e961b4548db7ed2dd1fefccb5e5d62baa7da6c3c57d9524d2b", size = 145906, upload-time = "2026-11-15T16:21:29.624Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/3c/ea0d007a20283a930f59bb28d9b77b0c11b9f06f58f8de180964c5bec5f9/pysnapdog-0.5.1.tar.gz", hash = "sha256:234e637549dd295884e2ddd2504c6e7eb977f984a5e3d79895523cd23ec8276e", size = 146036, upload-time = "2026-12-02T07:19:54.105Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fb/06/dc53041d1e0f5605dbb2fa974f4dc95b4cd6eddd3109a647e3b85686e8ee/pysnapdog-0.5.0-py3-none-any.whl", hash = "sha256:490dc6b36665bc7aba295ed0b783c3177669cd1fa0f65ff8a9560ca5cb2ef616", size = 29029, upload-time = "2026-11-15T16:21:28.411Z" },
+    { url = "https://files.pythonhosted.org/packages/37/3f/be1b8768eeb412e819eb0b2c27a53372a1eb4ee67acc9f77fd224eb17f14/pysnapdog-0.5.1-py3-none-any.whl", hash = "sha256:610f1393809dc8358484e30ac208aeda9b4a87fe2902a50a1bf419d4b187574c", size = 29029, upload-time = "2026-12-02T07:19:53.139Z" },
 ]
 
 [[package]]
@@ -3043,11 +3043,11 @@ runtime = [
 dev = [
     { name = "lefthook", specifier = ">=2.2.2" },
     { name = "mypy", specifier = ">=2.4.1" },
-    { name = "pysnapdog", specifier = "==0.5.0" },
+    { name = "pysnapdog", specifier = "==0.5.1" },
     { name = "pytest-homeassistant-custom-component" },
     { name = "ruff", specifier = ">=0.17.3" },
 ]
-runtime = [{ name = "pysnapdog", specifier = "==0.5.0" }]
+runtime = [{ name = "pysnapdog", specifier = "==0.5.1" }]
 
 [[package]]
 name = "snitun"
