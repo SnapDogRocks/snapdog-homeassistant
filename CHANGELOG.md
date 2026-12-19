@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/SnapDogRocks/snapdog-homeassistant/compare/v0.6.0...v0.6.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **entity:** pass via_device_id to the DeviceInfo constructor ([#48](https://github.com/SnapDogRocks/snapdog-homeassistant/issues/48)) ([eb1e661](https://github.com/SnapDogRocks/snapdog-homeassistant/commit/eb1e66111f490730e3fa902b57e137e4a5b560c6))
+
 ## [0.6.0](https://github.com/SnapDogRocks/snapdog-homeassistant/compare/v0.5.0...v0.6.0) (2026-11-16)
 
 
