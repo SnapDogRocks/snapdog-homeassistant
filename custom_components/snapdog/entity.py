@@ -45,6 +45,21 @@ def merged_eq(current: EqConfig, enabled: bool | None, bands: list[EqBand] | Non
     )
 
 
+def _server_device_id(coordinator: SnapDogCoordinator) -> str:
+    """The registry id of the server device, which zones and clients hang under.
+
+    ``async_setup_entry`` registers the server device before it sets up the platforms. The id
+    goes into the ``DeviceInfo`` constructor: Home Assistant 2026.12 turned ``DeviceInfo`` into a
+    dataclass and deprecated setting its fields like dict keys.
+    """
+    server = dr.async_get(coordinator.hass).async_get_device_by_identifier(
+        (DOMAIN, coordinator.config_entry.data[CONF_SERVER_ID]),
+        coordinator.config_entry.entry_id,
+    )
+    assert server is not None, "the server device is registered before the platforms"
+    return server.id
+
+
 class SnapDogEntity(CoordinatorEntity[SnapDogCoordinator]):
     """An entity of one zone. Unavailable while the WebSocket is down."""
 
@@ -55,18 +70,13 @@ class SnapDogEntity(CoordinatorEntity[SnapDogCoordinator]):
         super().__init__(coordinator)
         self._zone = zone
         server_id = coordinator.config_entry.data[CONF_SERVER_ID]
-        server = dr.async_get(coordinator.hass).async_get_device_by_identifier(
-            (DOMAIN, server_id), coordinator.config_entry.entry_id
-        )
-        info = DeviceInfo(
+        self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{server_id}_zone_{zone}")},
             name=coordinator.data.zones[zone].name,
             manufacturer="SnapDog",
             model="Zone",
+            via_device_id=_server_device_id(coordinator),
         )
-        if server is not None:
-            info["via_device_id"] = server.id
-        self._attr_device_info = info
 
     @property
     def available(self) -> bool:
@@ -192,21 +202,16 @@ class SnapDogClientEntity(CoordinatorEntity[SnapDogCoordinator]):
         super().__init__(coordinator)
         self._mac = mac
         server_id = coordinator.config_entry.data[CONF_SERVER_ID]
-        server = dr.async_get(coordinator.hass).async_get_device_by_identifier(
-            (DOMAIN, server_id), coordinator.config_entry.entry_id
-        )
         client = coordinator.client_by_mac(mac)
         assert client is not None
-        info = DeviceInfo(
+        self._attr_device_info = DeviceInfo(
             identifiers={client_identifier(server_id, mac)},
             connections={(dr.CONNECTION_NETWORK_MAC, mac)},
             name=client.name,
             manufacturer="SnapDog",
             model="SnapDog client" if client.is_snapdog else "Snapcast client",
+            via_device_id=_server_device_id(coordinator),
         )
-        if server is not None:
-            info["via_device_id"] = server.id
-        self._attr_device_info = info
 
     @property
     def _client(self) -> Client | None:
